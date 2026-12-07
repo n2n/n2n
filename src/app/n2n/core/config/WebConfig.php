@@ -37,6 +37,8 @@ class WebConfig {
 	const VIEW_CACHING_ENABLED_DEFAULT = true;
 	const DISPATCH_TARGET_CRYPT_ALGORITHM_DEFAULT = EncryptionDescriptor::ALGORITHM_AES_256_CTR;
 	const SESSION_SAVE_MODE_DEFAULT = SessionSaveMode::FILESYSTEM;
+	const REQUEST_CSRF_TOKEN_ENABLED_DEFAULT = true;
+	const REQUEST_CSRF_TOKEN_HEADER_NAME_DEFAULT = 'X-CSRF-TOKEN';
 
 	/**
 	 * @param bool $payloadCachingEnabled
@@ -53,6 +55,8 @@ class WebConfig {
 	 * @param N2nLocale[] $aliasN2nLocales
 	 * @param bool $responseContentSecurityPolicyEnabled
 	 * @param SessionSaveMode $sessionSaveMode
+	 * @param bool $requestCsrfTokenEnabled
+	 * @param string $requestCsrfTokenHeaderName
 	 */
 	public function __construct(private bool $payloadCachingEnabled = self::PAYLOAD_CACHING_ENABLED_DEFAULT,
 			private bool $responseCachingEnabled = self::RESPONSE_CACHING_ENABLED_DEFAULT,
@@ -67,7 +71,9 @@ class WebConfig {
 			private ?string $dispatchTargetCryptAlgorithm = self::DISPATCH_TARGET_CRYPT_ALGORITHM_DEFAULT,
 			private array $aliasN2nLocales = [],
 			private bool $responseContentSecurityPolicyEnabled = self::RESPONSE_CONTENT_SECURITY_POLICY_ENABLED_DEFAULT,
-			private SessionSaveMode $sessionSaveMode = self::SESSION_SAVE_MODE_DEFAULT) {
+			private SessionSaveMode $sessionSaveMode = self::SESSION_SAVE_MODE_DEFAULT,
+			private bool $requestCsrfTokenEnabled = self::REQUEST_CSRF_TOKEN_ENABLED_DEFAULT,
+			private string $requestCsrfTokenHeaderName = self::REQUEST_CSRF_TOKEN_HEADER_NAME_DEFAULT) {
 
 		ArgUtils::valArray($this->aliasN2nLocales, N2nLocale::class);
 	}
@@ -187,5 +193,13 @@ class WebConfig {
 
 	public function getSessionSaveMode(): SessionSaveMode {
 		return $this->sessionSaveMode;
+	}
+
+	public function isRequestCsrfTokenEnabled(): bool {
+		return $this->requestCsrfTokenEnabled;
+	}
+
+	public function getRequestCsrfTokenHeaderName(): string {
+		return $this->requestCsrfTokenHeaderName;
 	}
 }
