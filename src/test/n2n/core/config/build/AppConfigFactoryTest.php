@@ -83,6 +83,7 @@ class AppConfigFactoryTest extends TestCase {
 		$this->assertEquals(EncryptionDescriptor::ALGORITHM_AES_256_CTR, $appConfig->web()->getDispatchTargetCryptAlgorithm());
 		$this->assertEquals(WebConfig::SESSION_SAVE_MODE_DEFAULT, $appConfig->web()->getSessionSaveMode());
 		$this->assertEquals(WebConfig::REQUEST_CSRF_TOKEN_ENABLED_DEFAULT, $appConfig->web()->isRequestCsrfTokenEnabled());
+		$this->assertEquals(WebConfig::REQUEST_CSRF_TOKEN_HEADER_NAME_DEFAULT, $appConfig->web()->getRequestCsrfTokenHeaderName());
 
 		$this->assertEquals(MailConfig::MAIL_SENDING_ENABLED_DEFAULT, $appConfig->mail()->isSendingMailEnabled());
 		$this->assertEquals(SmtpConfig::PORT_DEFAULT, $appConfig->mail()->getDefaultSmtpConfig()->getPort());
@@ -137,6 +138,7 @@ class AppConfigFactoryTest extends TestCase {
 		$this->assertEmpty($appConfig->web()->getDispatchTargetCryptAlgorithm());
 		$this->assertEquals(SessionSaveMode::APPCACHE, $appConfig->web()->getSessionSaveMode());
 		$this->assertFalse($appConfig->web()->isRequestCsrfTokenEnabled());
+		$this->assertEquals('X-MY-CSRF', $appConfig->web()->getRequestCsrfTokenHeaderName());
 	}
 
 	function testRouting() {

@@ -143,6 +143,7 @@ class AppConfigFactory {
 	const SESSION_SAVE_MODE_KEY = 'session.save_mode';
 
 	const REQUEST_CSRF_TOKEN_ENABLED_KEY = 'request.csrf_token_enabled';
+	const REQUEST_CSRF_TOKEN_HEADER_NAME_KEY = 'request.csrf_token_header_name';
 
 
 	/**
@@ -178,7 +179,9 @@ class AppConfigFactory {
 				$groupReader->getEnum(self::SESSION_SAVE_MODE_KEY, SessionSaveMode::cases(), false,
 						WebConfig::SESSION_SAVE_MODE_DEFAULT),
 				$groupReader->getBool(self::REQUEST_CSRF_TOKEN_ENABLED_KEY, false,
-						WebConfig::REQUEST_CSRF_TOKEN_ENABLED_DEFAULT));
+						WebConfig::REQUEST_CSRF_TOKEN_ENABLED_DEFAULT),
+				$groupReader->getString(self::REQUEST_CSRF_TOKEN_HEADER_NAME_KEY, false,
+						WebConfig::REQUEST_CSRF_TOKEN_HEADER_NAME_DEFAULT));
 	}
 
 	const CONTROLLERS_KEY = 'controllers';
