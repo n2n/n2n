@@ -179,12 +179,12 @@ class AppConfigFactory {
 						WebConfig::RESPONSE_CONTENT_SECURITY_POLICY_ENABLED_DEFAULT),
 				$groupReader->getEnum(self::SESSION_SAVE_MODE_KEY, SessionSaveMode::cases(), false,
 						WebConfig::SESSION_SAVE_MODE_DEFAULT),
+				$groupReader->getString(self::SESSION_CSRF_TOKEN_COOKIE_NAME_KEY, false,
+						WebConfig::SESSION_CSRF_TOKEN_COOKIE_NAME_DEFAULT),
 				$groupReader->getBool(self::REQUEST_CSRF_TOKEN_ENABLED_KEY, false,
 						WebConfig::REQUEST_CSRF_TOKEN_ENABLED_DEFAULT),
 				$groupReader->getString(self::REQUEST_CSRF_TOKEN_HEADER_NAME_KEY, false,
-						WebConfig::REQUEST_CSRF_TOKEN_HEADER_NAME_DEFAULT),
-				$groupReader->getString(self::SESSION_CSRF_TOKEN_COOKIE_NAME_KEY, false,
-						WebConfig::SESSION_CSRF_TOKEN_COOKIE_NAME_DEFAULT));
+						WebConfig::REQUEST_CSRF_TOKEN_HEADER_NAME_DEFAULT));
 	}
 
 	const CONTROLLERS_KEY = 'controllers';

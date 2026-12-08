@@ -56,10 +56,10 @@ class WebConfig {
 	 * @param N2nLocale[] $aliasN2nLocales
 	 * @param bool $responseContentSecurityPolicyEnabled
 	 * @param SessionSaveMode $sessionSaveMode
-	 * @param bool $requestCsrfTokenEnabled
-	 * @param string $requestCsrfTokenHeaderName
 	 * @param string|null $sessionCsrfTokenCookieName if set, the csrf token of the session is also sent as a
 	 * 		cookie readable by JavaScript (e.g. for Angular). Null disables the cookie.
+	 * @param bool $requestCsrfTokenEnabled
+	 * @param string $requestCsrfTokenHeaderName
 	 */
 	public function __construct(private bool $payloadCachingEnabled = self::PAYLOAD_CACHING_ENABLED_DEFAULT,
 			private bool $responseCachingEnabled = self::RESPONSE_CACHING_ENABLED_DEFAULT,
@@ -75,9 +75,9 @@ class WebConfig {
 			private array $aliasN2nLocales = [],
 			private bool $responseContentSecurityPolicyEnabled = self::RESPONSE_CONTENT_SECURITY_POLICY_ENABLED_DEFAULT,
 			private SessionSaveMode $sessionSaveMode = self::SESSION_SAVE_MODE_DEFAULT,
+			private ?string $sessionCsrfTokenCookieName = self::SESSION_CSRF_TOKEN_COOKIE_NAME_DEFAULT,
 			private bool $requestCsrfTokenEnabled = self::REQUEST_CSRF_TOKEN_ENABLED_DEFAULT,
-			private string $requestCsrfTokenHeaderName = self::REQUEST_CSRF_TOKEN_HEADER_NAME_DEFAULT,
-			private ?string $sessionCsrfTokenCookieName = self::SESSION_CSRF_TOKEN_COOKIE_NAME_DEFAULT) {
+			private string $requestCsrfTokenHeaderName = self::REQUEST_CSRF_TOKEN_HEADER_NAME_DEFAULT) {
 
 		ArgUtils::valArray($this->aliasN2nLocales, N2nLocale::class);
 	}
