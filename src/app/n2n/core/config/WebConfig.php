@@ -39,6 +39,7 @@ class WebConfig {
 	const SESSION_SAVE_MODE_DEFAULT = SessionSaveMode::FILESYSTEM;
 	const REQUEST_CSRF_TOKEN_ENABLED_DEFAULT = true;
 	const REQUEST_CSRF_TOKEN_HEADER_NAME_DEFAULT = 'X-CSRF-TOKEN';
+	const SESSION_CSRF_TOKEN_COOKIE_NAME_DEFAULT = null;
 
 	/**
 	 * @param bool $payloadCachingEnabled
@@ -55,6 +56,8 @@ class WebConfig {
 	 * @param N2nLocale[] $aliasN2nLocales
 	 * @param bool $responseContentSecurityPolicyEnabled
 	 * @param SessionSaveMode $sessionSaveMode
+	 * @param string|null $sessionCsrfTokenCookieName if set, the csrf token of the session is also sent as a
+	 * 		cookie readable by JavaScript (e.g. for Angular). Null disables the cookie.
 	 * @param bool $requestCsrfTokenEnabled
 	 * @param string $requestCsrfTokenHeaderName
 	 */
@@ -72,6 +75,7 @@ class WebConfig {
 			private array $aliasN2nLocales = [],
 			private bool $responseContentSecurityPolicyEnabled = self::RESPONSE_CONTENT_SECURITY_POLICY_ENABLED_DEFAULT,
 			private SessionSaveMode $sessionSaveMode = self::SESSION_SAVE_MODE_DEFAULT,
+			private ?string $sessionCsrfTokenCookieName = self::SESSION_CSRF_TOKEN_COOKIE_NAME_DEFAULT,
 			private bool $requestCsrfTokenEnabled = self::REQUEST_CSRF_TOKEN_ENABLED_DEFAULT,
 			private string $requestCsrfTokenHeaderName = self::REQUEST_CSRF_TOKEN_HEADER_NAME_DEFAULT) {
 
@@ -201,5 +205,9 @@ class WebConfig {
 
 	public function getRequestCsrfTokenHeaderName(): string {
 		return $this->requestCsrfTokenHeaderName;
+	}
+
+	public function getSessionCsrfTokenCookieName(): ?string {
+		return $this->sessionCsrfTokenCookieName;
 	}
 }
