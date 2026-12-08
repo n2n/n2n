@@ -144,6 +144,7 @@ class AppConfigFactory {
 
 	const REQUEST_CSRF_TOKEN_ENABLED_KEY = 'request.csrf_token_enabled';
 	const REQUEST_CSRF_TOKEN_HEADER_NAME_KEY = 'request.csrf_token_header_name';
+	const SESSION_CSRF_TOKEN_COOKIE_NAME_KEY = 'session.csrf_token_cookie_name';
 
 
 	/**
@@ -181,7 +182,9 @@ class AppConfigFactory {
 				$groupReader->getBool(self::REQUEST_CSRF_TOKEN_ENABLED_KEY, false,
 						WebConfig::REQUEST_CSRF_TOKEN_ENABLED_DEFAULT),
 				$groupReader->getString(self::REQUEST_CSRF_TOKEN_HEADER_NAME_KEY, false,
-						WebConfig::REQUEST_CSRF_TOKEN_HEADER_NAME_DEFAULT));
+						WebConfig::REQUEST_CSRF_TOKEN_HEADER_NAME_DEFAULT),
+				$groupReader->getString(self::SESSION_CSRF_TOKEN_COOKIE_NAME_KEY, false,
+						WebConfig::SESSION_CSRF_TOKEN_COOKIE_NAME_DEFAULT));
 	}
 
 	const CONTROLLERS_KEY = 'controllers';
