@@ -36,7 +36,6 @@ use n2n\util\type\ArgUtils;
 use n2n\core\N2N;
 use n2n\core\config\AppConfig;
 use n2n\core\config\GeneralConfig;
-use n2n\util\crypt\EncryptionDescriptor;
 use n2n\l10n\L10nConfig;
 use n2n\core\config\web\SessionSaveMode;
 use n2n\config\InvalidConfigurationException;
@@ -80,7 +79,7 @@ class AppConfigFactoryTest extends TestCase {
 		$this->assertEquals(WebConfig::RESPONSE_SERVER_PUSH_ALLOWED_DEFAULT, $appConfig->web()->isResponseServerPushAllowed());
 		$this->assertEquals(WebConfig::RESPONSE_CONTENT_SECURITY_POLICY_ENABLED_DEFAULT, $appConfig->web()->isResponseContentSecurityPolicyEnabled());
 		$this->assertEquals(WebConfig::VIEW_CACHING_ENABLED_DEFAULT, $appConfig->web()->isViewCachingEnabled());
-		$this->assertEquals(EncryptionDescriptor::ALGORITHM_AES_256_CTR, $appConfig->web()->getDispatchTargetCryptAlgorithm());
+		$this->assertEquals(WebConfig::DISPATCH_TARGET_CRYPT_ALGORITHM_DEFAULT, $appConfig->web()->getDispatchTargetCryptAlgorithm());
 		$this->assertEquals(WebConfig::SESSION_SAVE_MODE_DEFAULT, $appConfig->web()->getSessionSaveMode());
 		$this->assertEquals(WebConfig::REQUEST_CSRF_TOKEN_ENABLED_DEFAULT, $appConfig->web()->isRequestCsrfTokenEnabled());
 		$this->assertEquals(WebConfig::REQUEST_CSRF_TOKEN_HEADER_NAME_DEFAULT, $appConfig->web()->getRequestCsrfTokenHeaderName());

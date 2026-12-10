@@ -23,7 +23,6 @@ namespace n2n\core\config;
 
 use n2n\util\type\ArgUtils;
 use n2n\l10n\N2nLocale;
-use n2n\util\crypt\EncryptionDescriptor;
 use n2n\core\config\web\SessionSaveMode;
 
 class WebConfig {
@@ -35,7 +34,7 @@ class WebConfig {
 	const RESPONSE_SERVER_PUSH_ALLOWED_DEFAULT = true;
 	const RESPONSE_CONTENT_SECURITY_POLICY_ENABLED_DEFAULT = false;
 	const VIEW_CACHING_ENABLED_DEFAULT = true;
-	const DISPATCH_TARGET_CRYPT_ALGORITHM_DEFAULT = EncryptionDescriptor::ALGORITHM_AES_256_CTR;
+	const DISPATCH_TARGET_CRYPT_ALGORITHM_DEFAULT = 'aes-256-gcm';
 	const SESSION_SAVE_MODE_DEFAULT = SessionSaveMode::FILESYSTEM;
 	const REQUEST_CSRF_TOKEN_ENABLED_DEFAULT = true;
 	const REQUEST_CSRF_TOKEN_HEADER_NAME_DEFAULT = 'X-CSRF-TOKEN';
