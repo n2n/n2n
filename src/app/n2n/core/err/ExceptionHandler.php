@@ -697,7 +697,7 @@ class ExceptionHandler {
 	}
 
 	private function buildUrlStr(): ?string {
-		$requestUrl = $_SERVER['HTTP_X_REWRITE_URL'] ?? $_SERVER['REQUEST_URI'] ?? null;
+		$requestUrl = $_SERVER['REQUEST_URI'] ?? null;
 
 		$protocol = $_SERVER['HTTP_X_FORWARDED_PROTO'] ?? $_SERVER['REQUEST_SCHEME']
 				?? (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off'
