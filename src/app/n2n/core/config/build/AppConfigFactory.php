@@ -146,6 +146,11 @@ class AppConfigFactory {
 	const REQUEST_CSRF_TOKEN_HEADER_NAME_KEY = 'request.csrf_token_header_name';
 	const SESSION_CSRF_TOKEN_COOKIE_NAME_KEY = 'session.csrf_token_cookie_name';
 
+	const PROXY_ENABLED_KEY = 'proxy.enabled';
+	const PROXY_HOST_HEADER_NAME_KEY = 'proxy.host_header_name';
+	const PROXY_PROTOCOL_HEADER_NAME_KEY = 'proxy.protocol_header_name';
+	const PROXY_TRUSTED_ADDRS_KEY = 'proxy.trusted_addrs';
+
 
 	/**
 	 * @param GroupReader $groupReader
@@ -184,7 +189,13 @@ class AppConfigFactory {
 				$groupReader->getBool(self::REQUEST_CSRF_TOKEN_ENABLED_KEY, false,
 						WebConfig::REQUEST_CSRF_TOKEN_ENABLED_DEFAULT),
 				$groupReader->getString(self::REQUEST_CSRF_TOKEN_HEADER_NAME_KEY, false,
-						WebConfig::REQUEST_CSRF_TOKEN_HEADER_NAME_DEFAULT));
+						WebConfig::REQUEST_CSRF_TOKEN_HEADER_NAME_DEFAULT),
+				$groupReader->getBool(self::PROXY_ENABLED_KEY, false, WebConfig::PROXY_ENABLED_DEFAULT),
+				$groupReader->getString(self::PROXY_HOST_HEADER_NAME_KEY, false,
+						WebConfig::PROXY_HOST_HEADER_NAME_DEFAULT),
+				$groupReader->getString(self::PROXY_PROTOCOL_HEADER_NAME_KEY, false,
+						WebConfig::PROXY_PROTOCOL_HEADER_NAME_DEFAULT),
+				$groupReader->getCidrArray(self::PROXY_TRUSTED_ADDRS_KEY));
 	}
 
 	const CONTROLLERS_KEY = 'controllers';
