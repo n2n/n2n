@@ -41,8 +41,8 @@ class WebConfig {
 	const REQUEST_CSRF_TOKEN_HEADER_NAME_DEFAULT = 'X-CSRF-TOKEN';
 	const SESSION_CSRF_TOKEN_COOKIE_NAME_DEFAULT = null;
 	const PROXY_ENABLED_DEFAULT = false;
-	const PROXY_HOST_HEADER_NAME_DEFAULT = 'HTTP_X_FORWARDED_HOST';
-	const PROXY_PROTOCOL_HEADER_NAME_DEFAULT = 'HTTP_X_FORWARDED_PROTO';
+	const PROXY_HOST_HEADER_NAME_DEFAULT = 'X-FORWARDED-HOST';
+	const PROXY_PROTOCOL_HEADER_NAME_DEFAULT = 'X-FORWARDED-PROTO';
 	const PROXY_TRUSTED_ADDRS_DEFAULT = null;
 
 	/**
@@ -67,9 +67,10 @@ class WebConfig {
 	 * @param bool $proxyEnabled if true, host and protocol of the request are taken from the proxy headers
 	 * 		({@see self::$proxyHostHeaderName}, {@see self::$proxyProtocolHeaderName}) if the request comes from a
 	 * 		trusted address.
-	 * @param string $proxyHostHeaderName name of the server var (e.g. HTTP_X_FORWARDED_HOST) which contains the host.
-	 * @param string $proxyProtocolHeaderName name of the server var (e.g. HTTP_X_FORWARDED_PROTO) which contains the
-	 * 		protocol.
+	 * @param string $proxyHostHeaderName name of the http header (e.g. X-FORWARDED-HOST, case-insensitive) which
+	 * 		contains the host.
+	 * @param string $proxyProtocolHeaderName name of the http header (e.g. X-FORWARDED-PROTO, case-insensitive)
+	 * 		which contains the protocol.
 	 * @param Cidr[]|null $proxyTrustedAddrs addresses of the proxies whose headers are trusted. Null means no
 	 * 		restriction: if the proxy is enabled, the headers of every request are trusted.
 	 */

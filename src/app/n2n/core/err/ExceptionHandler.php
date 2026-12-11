@@ -699,11 +699,11 @@ class ExceptionHandler {
 	private function buildUrlStr(): ?string {
 		$requestUrl = $_SERVER['REQUEST_URI'] ?? null;
 
-		$protocol = $_SERVER['HTTP_X_FORWARDED_PROTO'] ?? $_SERVER['REQUEST_SCHEME']
+		$protocol = $_SERVER['REQUEST_SCHEME']
 				?? (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off'
 						&& $_SERVER['HTTPS'] ? 'https' : 'http');
 
-		$hostName = $this->serverVars['HTTP_X_FORWARDED_HOST'] ?? $_SERVER['HTTP_HOST'] ?? null;
+		$hostName = $_SERVER['HTTP_HOST'] ?? $_SERVER['SERVER_NAME'] ?? null;
 
 		if ($requestUrl === null || $hostName === null) {
 			return null;
