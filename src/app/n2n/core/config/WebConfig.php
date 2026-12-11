@@ -24,6 +24,7 @@ namespace n2n\core\config;
 use n2n\util\type\ArgUtils;
 use n2n\l10n\N2nLocale;
 use n2n\core\config\web\SessionSaveMode;
+use n2n\util\net\Cidr;
 
 class WebConfig {
 	const PAYLOAD_CACHING_ENABLED_DEFAULT = true;
@@ -39,6 +40,10 @@ class WebConfig {
 	const REQUEST_CSRF_TOKEN_ENABLED_DEFAULT = true;
 	const REQUEST_CSRF_TOKEN_HEADER_NAME_DEFAULT = 'X-CSRF-TOKEN';
 	const SESSION_CSRF_TOKEN_COOKIE_NAME_DEFAULT = null;
+	const PROXY_ENABLED_DEFAULT = false;
+	const PROXY_HOST_HEADER_NAME_DEFAULT = 'HTTP_X_FORWARDED_HOST';
+	const PROXY_PROTOCOL_HEADER_NAME_DEFAULT = 'HTTP_X_FORWARDED_PROTO';
+	const PROXY_TRUSTED_ADDRS_DEFAULT = null;
 
 	/**
 	 * @param bool $payloadCachingEnabled
@@ -59,6 +64,14 @@ class WebConfig {
 	 * 		cookie readable by JavaScript (e.g. for Angular). Null disables the cookie.
 	 * @param bool $requestCsrfTokenEnabled
 	 * @param string $requestCsrfTokenHeaderName
+	 * @param bool $proxyEnabled if true, host and protocol of the request are taken from the proxy headers
+	 * 		({@see self::$proxyHostHeaderName}, {@see self::$proxyProtocolHeaderName}) if the request comes from a
+	 * 		trusted address.
+	 * @param string $proxyHostHeaderName name of the server var (e.g. HTTP_X_FORWARDED_HOST) which contains the host.
+	 * @param string $proxyProtocolHeaderName name of the server var (e.g. HTTP_X_FORWARDED_PROTO) which contains the
+	 * 		protocol.
+	 * @param Cidr[]|null $proxyTrustedAddrs addresses of the proxies whose headers are trusted. Null means no
+	 * 		restriction: if the proxy is enabled, the headers of every request are trusted.
 	 */
 	public function __construct(private bool $payloadCachingEnabled = self::PAYLOAD_CACHING_ENABLED_DEFAULT,
 			private bool $responseCachingEnabled = self::RESPONSE_CACHING_ENABLED_DEFAULT,
@@ -76,9 +89,14 @@ class WebConfig {
 			private SessionSaveMode $sessionSaveMode = self::SESSION_SAVE_MODE_DEFAULT,
 			private ?string $sessionCsrfTokenCookieName = self::SESSION_CSRF_TOKEN_COOKIE_NAME_DEFAULT,
 			private bool $requestCsrfTokenEnabled = self::REQUEST_CSRF_TOKEN_ENABLED_DEFAULT,
-			private string $requestCsrfTokenHeaderName = self::REQUEST_CSRF_TOKEN_HEADER_NAME_DEFAULT) {
+			private string $requestCsrfTokenHeaderName = self::REQUEST_CSRF_TOKEN_HEADER_NAME_DEFAULT,
+			private bool $proxyEnabled = self::PROXY_ENABLED_DEFAULT,
+			private string $proxyHostHeaderName = self::PROXY_HOST_HEADER_NAME_DEFAULT,
+			private string $proxyProtocolHeaderName = self::PROXY_PROTOCOL_HEADER_NAME_DEFAULT,
+			private ?array $proxyTrustedAddrs = self::PROXY_TRUSTED_ADDRS_DEFAULT) {
 
 		ArgUtils::valArray($this->aliasN2nLocales, N2nLocale::class);
+		ArgUtils::valArray($this->proxyTrustedAddrs, Cidr::class, true);
 	}
 
 	/**
@@ -208,5 +226,24 @@ class WebConfig {
 
 	public function getSessionCsrfTokenCookieName(): ?string {
 		return $this->sessionCsrfTokenCookieName;
+	}
+
+	public function isProxyEnabled(): bool {
+		return $this->proxyEnabled;
+	}
+
+	public function getProxyHostHeaderName(): string {
+		return $this->proxyHostHeaderName;
+	}
+
+	public function getProxyProtocolHeaderName(): string {
+		return $this->proxyProtocolHeaderName;
+	}
+
+	/**
+	 * @return Cidr[]|null null means no restriction
+	 */
+	public function getProxyTrustedAddrs(): ?array {
+		return $this->proxyTrustedAddrs;
 	}
 }

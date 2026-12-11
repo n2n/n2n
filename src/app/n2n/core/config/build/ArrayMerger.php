@@ -43,6 +43,7 @@ class ArrayMerger {
 		foreach ($arr as $key => $value) {
 			if (is_numeric($key)) {
 				$this->arr[] = $value;
+				$this->attributesDefs[array_key_last($this->arr)] = $attributesDef;
 				continue;
 			}
 

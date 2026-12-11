@@ -29,6 +29,8 @@ use n2n\util\io\IoUtils;
 use n2n\util\attr\InvalidAttributeException;
 use n2n\util\io\fs\FsPerm;
 use n2n\util\ex\IllegalStateException;
+use n2n\util\net\Cidr;
+use n2n\util\ex\ParseException;
 
 class GroupReader {
 	private string $groupName;
@@ -307,6 +309,32 @@ class GroupReader {
 		return $n2nLocales;
 	}
 	
+	/**
+	 * @param string $attributeName
+	 * @param bool $lenient passed to {@see Cidr::parse()}: if true, plain ip addresses are also accepted.
+	 * @return Cidr[]|null null if the attribute is not defined.
+	 * @throws InvalidConfigurationException if a value is not a valid cidr.
+	 */
+	public function getCidrArray(string $attributeName, bool $lenient = true): ?array {
+		if (!$this->contains($attributeName)) {
+			return null;
+		}
+
+		$arrayMerger = new ArrayMerger($this);
+		$arrayMerger->loadScalarArray($attributeName);
+
+		$cidrs = array();
+		foreach ($arrayMerger->getArray() as $key => $expression) {
+			try {
+				$cidrs[$key] = Cidr::parse((string) $expression, $lenient);
+			} catch (ParseException $e) {
+				throw $this->createInvalidAttributeException($attributeName,
+						$arrayMerger->getAttributesDefByKey($key), $e);
+			}
+		}
+		return $cidrs;
+	}
+
 	public function getN2nLocaleKeyArray(string $attributeName): array {
 		$arrayMerger = new ArrayMerger($this);
 		$arrayMerger->loadScalarArray($attributeName);

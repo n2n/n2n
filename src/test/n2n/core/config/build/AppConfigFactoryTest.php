@@ -84,6 +84,10 @@ class AppConfigFactoryTest extends TestCase {
 		$this->assertEquals(WebConfig::REQUEST_CSRF_TOKEN_ENABLED_DEFAULT, $appConfig->web()->isRequestCsrfTokenEnabled());
 		$this->assertEquals(WebConfig::REQUEST_CSRF_TOKEN_HEADER_NAME_DEFAULT, $appConfig->web()->getRequestCsrfTokenHeaderName());
 		$this->assertNull($appConfig->web()->getSessionCsrfTokenCookieName());
+		$this->assertFalse($appConfig->web()->isProxyEnabled());
+		$this->assertEquals('HTTP_X_FORWARDED_HOST', $appConfig->web()->getProxyHostHeaderName());
+		$this->assertEquals('HTTP_X_FORWARDED_PROTO', $appConfig->web()->getProxyProtocolHeaderName());
+		$this->assertNull($appConfig->web()->getProxyTrustedAddrs());
 
 		$this->assertEquals(MailConfig::MAIL_SENDING_ENABLED_DEFAULT, $appConfig->mail()->isSendingMailEnabled());
 		$this->assertEquals(SmtpConfig::PORT_DEFAULT, $appConfig->mail()->getDefaultSmtpConfig()->getPort());
@@ -140,6 +144,16 @@ class AppConfigFactoryTest extends TestCase {
 		$this->assertFalse($appConfig->web()->isRequestCsrfTokenEnabled());
 		$this->assertEquals('X-MY-CSRF', $appConfig->web()->getRequestCsrfTokenHeaderName());
 		$this->assertEquals('XSRF-TOKEN', $appConfig->web()->getSessionCsrfTokenCookieName());
+		$this->assertTrue($appConfig->web()->isProxyEnabled());
+		$this->assertEquals('HTTP_X_MY_HOST', $appConfig->web()->getProxyHostHeaderName());
+		$this->assertEquals('HTTP_X_MY_PROTO', $appConfig->web()->getProxyProtocolHeaderName());
+		$this->assertEquals(['10.0.0.0/8', '192.0.2.1/32', '2001:db8::/32'],
+				array_map(fn ($cidr) => (string) $cidr, $appConfig->web()->getProxyTrustedAddrs()));
+	}
+
+	function testWebInvalidProxyTrustedAddr() {
+		$this->expectException(InvalidConfigurationException::class);
+		$this->createFromFsPath('webinvalidproxy.app.ini');
 	}
 
 	function testRouting() {
