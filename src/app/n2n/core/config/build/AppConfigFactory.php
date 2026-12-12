@@ -126,7 +126,7 @@ class AppConfigFactory {
 	const RESPONSE_SEND_LAST_MODIFIED_ALLOWED_KEY = 'response.send_last_modified';
 	const RESPONSE_SERVER_PUSH_ALLOWED_KEY = 'response.server_push';
 	const RESPONSE_DEFAULT_HEADERS_KEY = 'response.default_headers';
-	const RESPONSE_CONTENT_SECURITY_POLICY_ENABLED_KEY = 'response.content_security_policy_enabled';
+	const VIEW_CONTENT_SECURITY_POLICY_ENABLED_KEY = 'view.content_security_policy_enabled';
 
 	const VIEW_CACHING_ENABLED_KEY = 'view.caching_enabled';
 
@@ -180,8 +180,8 @@ class AppConfigFactory {
 								WebConfig::DISPATCH_TARGET_CRYPT_ALGORITHM_DEFAULT)
 						: null),
 				$groupReader->getN2nLocaleKeyArray(self::LOCALE_ALIASES_KEY),
-				$groupReader->getBool(self::RESPONSE_CONTENT_SECURITY_POLICY_ENABLED_KEY, false,
-						WebConfig::RESPONSE_CONTENT_SECURITY_POLICY_ENABLED_DEFAULT),
+				$groupReader->getBool(self::VIEW_CONTENT_SECURITY_POLICY_ENABLED_KEY, false,
+						WebConfig::VIEW_CONTENT_SECURITY_POLICY_ENABLED_DEFAULT),
 				$groupReader->getEnum(self::SESSION_SAVE_MODE_KEY, SessionSaveMode::cases(), false,
 						WebConfig::SESSION_SAVE_MODE_DEFAULT),
 				$groupReader->getString(self::SESSION_CSRF_TOKEN_COOKIE_NAME_KEY, false,
