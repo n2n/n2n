@@ -33,7 +33,7 @@ class WebConfig {
 	const RESPONSE_SEND_ETAG_ALLOWED_DEFAULT = true;
 	const RESPONSE_SEND_LAST_MODIFIED_ALLOWED_DEFAULT = true;
 	const RESPONSE_SERVER_PUSH_ALLOWED_DEFAULT = true;
-	const RESPONSE_CONTENT_SECURITY_POLICY_ENABLED_DEFAULT = false;
+	const VIEW_CONTENT_SECURITY_POLICY_ENABLED_DEFAULT = false;
 	const VIEW_CACHING_ENABLED_DEFAULT = true;
 	const DISPATCH_TARGET_CRYPT_ALGORITHM_DEFAULT = 'aes-256-gcm';
 	const SESSION_SAVE_MODE_DEFAULT = SessionSaveMode::FILESYSTEM;
@@ -58,7 +58,7 @@ class WebConfig {
 	 * @param string[] $dispatchPropertyProviderClassNames
 	 * @param string|null $dispatchTargetCryptAlgorithm
 	 * @param N2nLocale[] $aliasN2nLocales
-	 * @param bool $responseContentSecurityPolicyEnabled
+	 * @param bool $viewContentSecurityPolicyEnabled
 	 * @param SessionSaveMode $sessionSaveMode
 	 * @param string|null $sessionCsrfTokenCookieName if set, the csrf token of the session is also sent as a
 	 * 		cookie readable by JavaScript (e.g. for Angular). Null disables the cookie.
@@ -86,7 +86,7 @@ class WebConfig {
 			private array $dispatchPropertyProviderClassNames = [],
 			private ?string $dispatchTargetCryptAlgorithm = self::DISPATCH_TARGET_CRYPT_ALGORITHM_DEFAULT,
 			private array $aliasN2nLocales = [],
-			private bool $responseContentSecurityPolicyEnabled = self::RESPONSE_CONTENT_SECURITY_POLICY_ENABLED_DEFAULT,
+			private bool $viewContentSecurityPolicyEnabled = self::VIEW_CONTENT_SECURITY_POLICY_ENABLED_DEFAULT,
 			private SessionSaveMode $sessionSaveMode = self::SESSION_SAVE_MODE_DEFAULT,
 			private ?string $sessionCsrfTokenCookieName = self::SESSION_CSRF_TOKEN_COOKIE_NAME_DEFAULT,
 			private bool $requestCsrfTokenEnabled = self::REQUEST_CSRF_TOKEN_ENABLED_DEFAULT,
@@ -190,16 +190,16 @@ class WebConfig {
 	/**
 	 * @return bool
 	 */
-	public function isResponseContentSecurityPolicyEnabled(): bool {
-		return $this->responseContentSecurityPolicyEnabled;
+	public function isViewContentSecurityPolicyEnabled(): bool {
+		return $this->viewContentSecurityPolicyEnabled;
 	}
 
 	/**
-	 * @param bool $responseContentSecurityPolicyEnabled
+	 * @param bool $viewContentSecurityPolicyEnabled
 	 * @return WebConfig
 	 */
-	public function setResponseContentSecurityPolicyEnabled(bool $responseContentSecurityPolicyEnabled): WebConfig {
-		$this->responseContentSecurityPolicyEnabled = $responseContentSecurityPolicyEnabled;
+	public function setViewContentSecurityPolicyEnabled(bool $viewContentSecurityPolicyEnabled): WebConfig {
+		$this->viewContentSecurityPolicyEnabled = $viewContentSecurityPolicyEnabled;
 		return $this;
 	}
 

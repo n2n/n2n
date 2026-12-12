@@ -77,7 +77,7 @@ class AppConfigFactoryTest extends TestCase {
 		$this->assertEquals(WebConfig::RESPONSE_SEND_ETAG_ALLOWED_DEFAULT, $appConfig->web()->isResponseSendEtagAllowed());
 		$this->assertEquals(WebConfig::RESPONSE_SEND_LAST_MODIFIED_ALLOWED_DEFAULT, $appConfig->web()->isResponseSendLastModifiedAllowed());
 		$this->assertEquals(WebConfig::RESPONSE_SERVER_PUSH_ALLOWED_DEFAULT, $appConfig->web()->isResponseServerPushAllowed());
-		$this->assertEquals(WebConfig::RESPONSE_CONTENT_SECURITY_POLICY_ENABLED_DEFAULT, $appConfig->web()->isResponseContentSecurityPolicyEnabled());
+		$this->assertEquals(WebConfig::VIEW_CONTENT_SECURITY_POLICY_ENABLED_DEFAULT, $appConfig->web()->isViewContentSecurityPolicyEnabled());
 		$this->assertEquals(WebConfig::VIEW_CACHING_ENABLED_DEFAULT, $appConfig->web()->isViewCachingEnabled());
 		$this->assertEquals(WebConfig::DISPATCH_TARGET_CRYPT_ALGORITHM_DEFAULT, $appConfig->web()->getDispatchTargetCryptAlgorithm());
 		$this->assertEquals(WebConfig::SESSION_SAVE_MODE_DEFAULT, $appConfig->web()->getSessionSaveMode());
@@ -137,7 +137,7 @@ class AppConfigFactoryTest extends TestCase {
 		$this->assertFalse($appConfig->web()->isResponseSendEtagAllowed());
 		$this->assertFalse($appConfig->web()->isResponseSendLastModifiedAllowed());
 		$this->assertFalse($appConfig->web()->isResponseServerPushAllowed());
-		$this->assertTrue($appConfig->web()->isResponseContentSecurityPolicyEnabled());
+		$this->assertTrue($appConfig->web()->isViewContentSecurityPolicyEnabled());
 		$this->assertFalse($appConfig->web()->isViewCachingEnabled());
 		$this->assertEmpty($appConfig->web()->getDispatchTargetCryptAlgorithm());
 		$this->assertEquals(SessionSaveMode::APPCACHE, $appConfig->web()->getSessionSaveMode());
