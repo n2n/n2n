@@ -46,6 +46,9 @@ use n2n\core\config\RoutingConfig;
 use n2n\core\config\routing\RoutingRule;
 use n2n\core\config\routing\ControllerDef;
 use n2n\core\config\web\SessionSaveMode;
+use n2n\core\config\web\RequestConfig;
+use n2n\core\config\web\ResponseConfig;
+use n2n\core\config\web\ProxyConfig;
 use n2n\spec\tx\TransactionIsolationLevel;
 
 class AppConfigFactory {
@@ -150,6 +153,7 @@ class AppConfigFactory {
 	const PROXY_HOST_HEADER_NAME_KEY = 'proxy.host_header_name';
 	const PROXY_PROTOCOL_HEADER_NAME_KEY = 'proxy.protocol_header_name';
 	const PROXY_TRUSTED_ADDRS_KEY = 'proxy.trusted_addrs';
+	const REQUEST_ALLOWED_HOST_NAMES_KEY = 'request.allowed_host_names';
 
 
 	/**
@@ -160,17 +164,6 @@ class AppConfigFactory {
 		return new WebConfig(
 				$groupReader->getBool(self::PAYLOAD_CACHING_ENABLED_KEY , false,
 						WebConfig::PAYLOAD_CACHING_ENABLED_DEFAULT),
-				$groupReader->getBool(self::RESPONSE_CACHING_ENABLED_KEY, false,
-						WebConfig::RESPONSE_CACHING_ENABLED_DEFAULT),
-				$groupReader->getBool(self::RESPONSE_BROWSER_CACHING_ENABLED_KEY, false,
-						WebConfig::RESPONSE_BROWSER_CACHING_ENABLED_DEFAULT),
-				$groupReader->getBool(self::RESPONSE_SEND_ETAG_ALLOWED_KEY, false,
-						WebConfig::RESPONSE_SEND_ETAG_ALLOWED_DEFAULT),
-				$groupReader->getBool(self::RESPONSE_SEND_LAST_MODIFIED_ALLOWED_KEY, false,
-						WebConfig::RESPONSE_SEND_LAST_MODIFIED_ALLOWED_DEFAULT),
-				$groupReader->getBool(self::RESPONSE_SERVER_PUSH_ALLOWED_KEY, false,
-						WebConfig::RESPONSE_SERVER_PUSH_ALLOWED_DEFAULT),
-				$groupReader->getScalarArray(self::RESPONSE_DEFAULT_HEADERS_KEY),
 				$groupReader->getBool(self::VIEW_CACHING_ENABLED_KEY, false,
 						WebConfig::VIEW_CACHING_ENABLED_DEFAULT),
 				self::extractStringPropertyArray($groupReader, self::VIEW_TYPE_KEY_PREFIX),
@@ -186,15 +179,44 @@ class AppConfigFactory {
 						WebConfig::SESSION_SAVE_MODE_DEFAULT),
 				$groupReader->getString(self::SESSION_CSRF_TOKEN_COOKIE_NAME_KEY, false,
 						WebConfig::SESSION_CSRF_TOKEN_COOKIE_NAME_DEFAULT),
+				$this->createRequestConfig($groupReader),
+				$this->createResponseConfig($groupReader),
+				$this->createProxyConfig($groupReader));
+	}
+
+	private function createRequestConfig(GroupReader $groupReader): RequestConfig {
+		return new RequestConfig(
 				$groupReader->getBool(self::REQUEST_CSRF_TOKEN_ENABLED_KEY, false,
-						WebConfig::REQUEST_CSRF_TOKEN_ENABLED_DEFAULT),
+						RequestConfig::CSRF_TOKEN_ENABLED_DEFAULT),
 				$groupReader->getString(self::REQUEST_CSRF_TOKEN_HEADER_NAME_KEY, false,
-						WebConfig::REQUEST_CSRF_TOKEN_HEADER_NAME_DEFAULT),
-				$groupReader->getBool(self::PROXY_ENABLED_KEY, false, WebConfig::PROXY_ENABLED_DEFAULT),
+						RequestConfig::CSRF_TOKEN_HEADER_NAME_DEFAULT),
+				($groupReader->contains(self::REQUEST_ALLOWED_HOST_NAMES_KEY)
+						? array_map('strval', $groupReader->getScalarArray(self::REQUEST_ALLOWED_HOST_NAMES_KEY))
+						: RequestConfig::ALLOWED_HOST_NAMES_DEFAULT));
+	}
+
+	private function createResponseConfig(GroupReader $groupReader): ResponseConfig {
+		return new ResponseConfig(
+				$groupReader->getBool(self::RESPONSE_CACHING_ENABLED_KEY, false,
+						ResponseConfig::CACHING_ENABLED_DEFAULT),
+				$groupReader->getBool(self::RESPONSE_BROWSER_CACHING_ENABLED_KEY, false,
+						ResponseConfig::BROWSER_CACHING_ENABLED_DEFAULT),
+				$groupReader->getBool(self::RESPONSE_SEND_ETAG_ALLOWED_KEY, false,
+						ResponseConfig::SEND_ETAG_ALLOWED_DEFAULT),
+				$groupReader->getBool(self::RESPONSE_SEND_LAST_MODIFIED_ALLOWED_KEY, false,
+						ResponseConfig::SEND_LAST_MODIFIED_ALLOWED_DEFAULT),
+				$groupReader->getBool(self::RESPONSE_SERVER_PUSH_ALLOWED_KEY, false,
+						ResponseConfig::SERVER_PUSH_ALLOWED_DEFAULT),
+				$groupReader->getScalarArray(self::RESPONSE_DEFAULT_HEADERS_KEY));
+	}
+
+	private function createProxyConfig(GroupReader $groupReader): ProxyConfig {
+		return new ProxyConfig(
+				$groupReader->getBool(self::PROXY_ENABLED_KEY, false, ProxyConfig::ENABLED_DEFAULT),
 				$groupReader->getString(self::PROXY_HOST_HEADER_NAME_KEY, false,
-						WebConfig::PROXY_HOST_HEADER_NAME_DEFAULT),
+						ProxyConfig::HOST_HEADER_NAME_DEFAULT),
 				$groupReader->getString(self::PROXY_PROTOCOL_HEADER_NAME_KEY, false,
-						WebConfig::PROXY_PROTOCOL_HEADER_NAME_DEFAULT),
+						ProxyConfig::PROTOCOL_HEADER_NAME_DEFAULT),
 				$groupReader->getCidrArray(self::PROXY_TRUSTED_ADDRS_KEY));
 	}
 
