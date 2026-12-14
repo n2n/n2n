@@ -88,6 +88,8 @@ class AppConfigFactoryTest extends TestCase {
 		$this->assertEquals('X-FORWARDED-HOST', $appConfig->web()->getProxyHostHeaderName());
 		$this->assertEquals('X-FORWARDED-PROTO', $appConfig->web()->getProxyProtocolHeaderName());
 		$this->assertNull($appConfig->web()->getProxyTrustedAddrs());
+		$this->assertNull($appConfig->web()->getRequestAllowedHostNames());
+		$this->assertTrue($appConfig->web()->isRequestHostNameAllowed('any.host'));
 
 		$this->assertEquals(MailConfig::MAIL_SENDING_ENABLED_DEFAULT, $appConfig->mail()->isSendingMailEnabled());
 		$this->assertEquals(SmtpConfig::PORT_DEFAULT, $appConfig->mail()->getDefaultSmtpConfig()->getPort());
@@ -149,6 +151,29 @@ class AppConfigFactoryTest extends TestCase {
 		$this->assertEquals('X-MY-PROTO', $appConfig->web()->getProxyProtocolHeaderName());
 		$this->assertEquals(['10.0.0.0/8', '192.0.2.1/32', '2001:db8::/32'],
 				array_map(fn ($cidr) => (string) $cidr, $appConfig->web()->getProxyTrustedAddrs()));
+		$this->assertEquals(['www.example.com', 'Example.COM'], $appConfig->web()->getRequestAllowedHostNames());
+		$this->assertTrue($appConfig->web()->isRequestHostNameAllowed('WWW.Example.com'));
+		$this->assertTrue($appConfig->web()->isRequestHostNameAllowed('example.com'));
+		$this->assertFalse($appConfig->web()->isRequestHostNameAllowed('evil.com'));
+
+		$requestConfig = $appConfig->web()->getRequestConfig();
+		$this->assertFalse($requestConfig->isCsrfTokenEnabled());
+		$this->assertEquals('X-MY-CSRF', $requestConfig->getCsrfTokenHeaderName());
+		$this->assertEquals(['www.example.com', 'Example.COM'], $requestConfig->getAllowedHostNames());
+		$this->assertTrue($requestConfig->isHostNameAllowed('EXAMPLE.com'));
+
+		$responseConfig = $appConfig->web()->getResponseConfig();
+		$this->assertFalse($responseConfig->isCachingEnabled());
+		$this->assertFalse($responseConfig->isBrowserCachingEnabled());
+		$this->assertFalse($responseConfig->isSendEtagAllowed());
+		$this->assertFalse($responseConfig->isSendLastModifiedAllowed());
+		$this->assertFalse($responseConfig->isServerPushAllowed());
+
+		$proxyConfig = $appConfig->web()->getProxyConfig();
+		$this->assertTrue($proxyConfig->isEnabled());
+		$this->assertEquals('X-MY-HOST', $proxyConfig->getHostHeaderName());
+		$this->assertEquals('X-MY-PROTO', $proxyConfig->getProtocolHeaderName());
+		$this->assertCount(3, $proxyConfig->getTrustedAddrs());
 	}
 
 	function testWebInvalidProxyTrustedAddr() {
