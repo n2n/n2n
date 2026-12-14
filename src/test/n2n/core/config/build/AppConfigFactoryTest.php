@@ -139,7 +139,7 @@ class AppConfigFactoryTest extends TestCase {
 		$this->assertFalse($appConfig->web()->isResponseSendEtagAllowed());
 		$this->assertFalse($appConfig->web()->isResponseSendLastModifiedAllowed());
 		$this->assertFalse($appConfig->web()->isResponseServerPushAllowed());
-		$this->assertTrue($appConfig->web()->isViewContentSecurityPolicyEnabled());
+		$this->assertFalse($appConfig->web()->isViewContentSecurityPolicyEnabled());
 		$this->assertFalse($appConfig->web()->isViewCachingEnabled());
 		$this->assertEmpty($appConfig->web()->getDispatchTargetCryptAlgorithm());
 		$this->assertEquals(SessionSaveMode::APPCACHE, $appConfig->web()->getSessionSaveMode());
