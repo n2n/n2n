@@ -67,7 +67,7 @@ class AppConfigFactory {
 	
 	private $publicFsPath;
 	
-	public function __construct(FsPath $publicFsPath) {
+	public function __construct(FsPath $publicFsPath, private bool $envInjectionEnabled = true) {
 		$this->publicFsPath = $publicFsPath;
 	}
 	
@@ -83,7 +83,7 @@ class AppConfigFactory {
 	 * @return \n2n\core\config\AppConfig
 	 */
 	public function create(CombinedConfigSource $combinedConfigSource, ?string $stage, bool $stageExplicit = false): AppConfig {
-		$reader = new GroupedConfigSourceReader($combinedConfigSource);
+		$reader = new GroupedConfigSourceReader($combinedConfigSource, $this->envInjectionEnabled);
 		$reader->initialize($stage, $stageExplicit, self::getGroupNames(), array(self::GROUP_ROUTING));
 
 		return new AppConfig(

@@ -39,7 +39,7 @@ class GroupedConfigSourceReader {
 	private $groupReaders;
 	private $extendedGroupReaders;
 	
-	public function __construct(CombinedConfigSource $combinedConfigSource) {
+	public function __construct(CombinedConfigSource $combinedConfigSource, private bool $envInjectionEnabled = true) {
 		$this->combinedConfigSource = $combinedConfigSource;
 	}
 	
@@ -106,7 +106,9 @@ class GroupedConfigSourceReader {
 
 				$configSourceName =  (string) $configSource;
 
-				$dataSet = new EnvAttributeInjector($attrs, $configSourceName)->injectEnv();
+				$dataSet = $this->envInjectionEnabled
+						? new EnvAttributeInjector($attrs, $configSourceName)->injectEnv()
+						: new DataSet($attrs);
 
 				$groupReader->addAttributeDef(
 						new AttributesDef($dataSet, (string) $configSource, $stage !== null),
