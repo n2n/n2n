@@ -173,6 +173,7 @@ class AppConfigFactoryTest extends TestCase {
 		$this->assertTrue($proxyConfig->isEnabled());
 		$this->assertEquals('X-MY-HOST', $proxyConfig->getHostHeaderName());
 		$this->assertEquals('X-MY-PROTO', $proxyConfig->getProtocolHeaderName());
+		$this->assertEquals('X-MY-FOR', $proxyConfig->getRemoteAddrHeaderName());
 		$this->assertCount(3, $proxyConfig->getTrustedAddrs());
 	}
 
