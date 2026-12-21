@@ -15,6 +15,7 @@ class WebConfigTest extends TestCase {
 		$this->assertEquals(new RequestConfig(), $webConfig->getRequestConfig());
 		$this->assertEquals(new ResponseConfig(), $webConfig->getResponseConfig());
 		$this->assertEquals(new ProxyConfig(), $webConfig->getProxyConfig());
+		$this->assertEquals('X-FORWARDED-FOR', $webConfig->getProxyConfig()->getRemoteAddrHeaderName());
 
 		$this->assertTrue($webConfig->isRequestCsrfTokenEnabled());
 		$this->assertTrue($webConfig->isResponseCachingEnabled());

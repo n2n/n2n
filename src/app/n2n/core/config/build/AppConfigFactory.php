@@ -153,6 +153,7 @@ class AppConfigFactory {
 	const PROXY_HOST_HEADER_NAME_KEY = 'proxy.host_header_name';
 	const PROXY_PROTOCOL_HEADER_NAME_KEY = 'proxy.protocol_header_name';
 	const PROXY_TRUSTED_ADDRS_KEY = 'proxy.trusted_addrs';
+	const PROXY_REMOTE_ADDR_HEADER_NAME_KEY = 'proxy.remote_addr_header_name';
 	const REQUEST_ALLOWED_HOST_NAMES_KEY = 'request.allowed_host_names';
 
 
@@ -217,7 +218,9 @@ class AppConfigFactory {
 						ProxyConfig::HOST_HEADER_NAME_DEFAULT),
 				$groupReader->getString(self::PROXY_PROTOCOL_HEADER_NAME_KEY, false,
 						ProxyConfig::PROTOCOL_HEADER_NAME_DEFAULT),
-				$groupReader->getCidrArray(self::PROXY_TRUSTED_ADDRS_KEY));
+				$groupReader->getCidrArray(self::PROXY_TRUSTED_ADDRS_KEY),
+				$groupReader->getString(self::PROXY_REMOTE_ADDR_HEADER_NAME_KEY, false,
+						ProxyConfig::REMOTE_ADDR_HEADER_NAME_DEFAULT));
 	}
 
 	const CONTROLLERS_KEY = 'controllers';
